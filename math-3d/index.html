@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Математика в 3D — потрогай формулы</title>
+  <title>Математика 1–11 класс в 3D</title>
+  <meta name="description" content="Математика с 1 по 11 класс: понятные объяснения для детей, 3D-визуализации и ссылки на лучшие материалы.">
   <link rel="stylesheet" href="vendor/katex/katex.min.css">
   <link rel="stylesheet" href="css/style.css">
   <script type="importmap">
@@ -16,35 +17,74 @@
 </head>
 <body>
   <header class="topbar">
-    <div class="brand">∑ Математика в 3D</div>
-    <div class="tagline">Не только формулы: вращайте, двигайте и измеряйте</div>
+    <a class="brand" href="#/">
+      <span class="logo">∑</span>
+      <span>Математика <b>1–11</b></span>
+    </a>
+    <nav class="grades" id="gradeNav" aria-label="Выбор класса"></nav>
+    <input id="search" type="search" placeholder="Найти тему…" aria-label="Поиск по темам">
   </header>
 
-  <div class="app">
-    <aside id="sidebar">
-      <input id="search" type="search" placeholder="Поиск по темам…" aria-label="Поиск по темам">
-      <nav id="tree"></nav>
-      <div id="progress"></div>
-    </aside>
-
-    <main>
-      <div id="stage">
-        <canvas aria-label="3D-сцена урока"></canvas>
-        <div id="hint">ЛКМ — вращать · ПКМ — сдвигать · колесо — масштаб</div>
+  <main>
+    <!-- Главная: выбор класса -->
+    <section id="view-home" class="view">
+      <div class="hero">
+        <h1>Привет! Выбери свой класс</h1>
+        <p>Здесь математика объясняется просто: сначала понятными словами, потом картинкой, а потом — игрой с настоящими 3D-моделями.</p>
+        <div class="steps">
+          <div><span>1</span> Выбери класс</div>
+          <div><span>2</span> Прочитай, что такое тема</div>
+          <div><span>3</span> Потрогай 3D или открой видео</div>
+        </div>
       </div>
-    </main>
-
-    <section id="panel" aria-live="polite">
-      <div id="section-name" class="crumb"></div>
-      <h1 id="title"></h1>
-      <div id="formula"></div>
-      <p id="intro"></p>
-      <div id="readout" class="readout"></div>
-      <h3>Параметры</h3>
-      <div id="controls"></div>
-      <div id="quiz" class="quiz"></div>
+      <div class="grade-grid" id="gradeGrid"></div>
+      <p class="note" id="homeNote"></p>
     </section>
-  </div>
+
+    <!-- Страница класса или результатов поиска -->
+    <section id="view-grade" class="view" hidden>
+      <div id="gradeHead" class="grade-head"></div>
+      <div id="gradeBody"></div>
+    </section>
+
+    <!-- Страница темы -->
+    <section id="view-topic" class="view" hidden>
+      <nav class="crumbs"><a id="backLink" href="#/">← к классам</a></nav>
+      <div class="topic-head">
+        <div class="topic-meta" id="topicMeta"></div>
+        <h1 id="title"></h1>
+      </div>
+      <div class="kid-card">
+        <div class="kid-tag">Объясняем просто</div>
+        <p id="kidText"></p>
+      </div>
+
+      <div class="topic-grid" id="topicGrid">
+        <div id="stage">
+          <canvas aria-label="3D-сцена урока"></canvas>
+          <div id="hint">ЛКМ — вращать · ПКМ — сдвигать · колесо — масштаб</div>
+        </div>
+        <aside id="panel" aria-live="polite">
+          <div id="section-name" class="crumb"></div>
+          <div id="formula"></div>
+          <p id="intro"></p>
+          <div id="readout" class="readout"></div>
+          <h3>Параметры</h3>
+          <div id="controls"></div>
+          <div id="quiz" class="quiz"></div>
+        </aside>
+      </div>
+
+      <section class="materials">
+        <h2>Посмотреть и почитать</h2>
+        <div id="links" class="links"></div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="footer">
+    Объяснения и ссылки — для самостоятельного изучения. Внешние материалы открываются на сайтах их авторов.
+  </footer>
 
   <script type="module" src="js/main.js"></script>
 </body>
