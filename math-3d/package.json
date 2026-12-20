@@ -1,0 +1,10 @@
+{
+  "name": "math-3d",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Интерактивная 3D-игра для изучения математики: потрогайте формулы",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/mathutil.test.mjs"
+  }
+}

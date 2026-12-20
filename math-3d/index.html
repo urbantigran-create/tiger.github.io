@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Математика в 3D — потрогай формулы</title>
+  <link rel="stylesheet" href="vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="importmap">
+    { "imports": {
+        "three": "./vendor/three/three.module.js",
+        "three/addons/": "./vendor/three/addons/"
+    } }
+  </script>
+  <script src="vendor/katex/katex.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">∑ Математика в 3D</div>
+    <div class="tagline">Не только формулы: вращайте, двигайте и измеряйте</div>
+  </header>
+
+  <div class="app">
+    <aside id="sidebar">
+      <input id="search" type="search" placeholder="Поиск по темам…" aria-label="Поиск по темам">
+      <nav id="tree"></nav>
+      <div id="progress"></div>
+    </aside>
+
+    <main>
+      <div id="stage">
+        <canvas aria-label="3D-сцена урока"></canvas>
+        <div id="hint">ЛКМ — вращать · ПКМ — сдвигать · колесо — масштаб</div>
+      </div>
+    </main>
+
+    <section id="panel" aria-live="polite">
+      <div id="section-name" class="crumb"></div>
+      <h1 id="title"></h1>
+      <div id="formula"></div>
+      <p id="intro"></p>
+      <div id="readout" class="readout"></div>
+      <h3>Параметры</h3>
+      <div id="controls"></div>
+      <div id="quiz" class="quiz"></div>
+    </section>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
