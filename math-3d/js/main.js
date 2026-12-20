@@ -36,6 +36,20 @@ scene.add(sun);
 const root = new THREE.Group();
 scene.add(root);
 
+// API, которым пользуются уроки: сцена, камера, орбита, чтение/запись параметров.
+const api = {
+  root,
+  camera,
+  canvas,
+  orbit,
+  getParams: () => params,
+  setParam(key, value) {
+    params[key] = value;
+    controlsEl.querySelector(`[data-key="${key}"]`)?.setValue?.(value);
+    rebuild();
+  },
+};
+
 function resize() {
   const w = Math.max(1, stage.clientWidth);
   const h = Math.max(1, stage.clientHeight);
@@ -52,6 +66,7 @@ let params = {};
 let liveUpdate = null;
 let lastReadout = '';
 let startedAt = 0;
+let liveDetach = null;
 const visited = new Set(JSON.parse(localStorage.getItem(VISITED_KEY) || '[]'));
 const clock = new THREE.Clock();
 let elapsed = 0;
@@ -77,7 +92,7 @@ function rebuild() {
   clear(root);
   liveUpdate = null;
   startedAt = elapsed;
-  const res = current.build(params, { root });
+  const res = current.build(params, api);
   liveUpdate = typeof res?.update === 'function' ? res.update : null;
   setReadout(res?.html ?? '');
 }
@@ -141,6 +156,8 @@ function openLesson(id) {
     orbit.target.set(...lesson.view.target);
     orbit.update();
   }
+  liveDetach?.();
+  liveDetach = lesson.attach ? lesson.attach(api) : null;
   buildControls();
   buildQuiz();
   rebuild();
@@ -198,3 +215,13 @@ function frame() {
 
 openLesson(lessonFromHash());
 frame();
+
+// Отладочный хук для автотестов: проекция мировой точки в координаты страницы.
+window.math3d = {
+  api,
+  project(x, y, z) {
+    const v = new THREE.Vector3(x, y, z).project(camera);
+    const r = canvas.getBoundingClientRect();
+    return { x: r.left + ((v.x + 1) / 2) * r.width, y: r.top + ((1 - v.y) / 2) * r.height };
+  },
+};

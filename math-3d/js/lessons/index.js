@@ -14,10 +14,14 @@ import normal from './normal.js';
 import montecarlo from './montecarlo.js';
 import ulam from './ulam.js';
 import complex from './complex.js';
+import trigGraphs from './trigGraphs.js';
+import trigIdentities from './trigIdentities.js';
+import inverse from './inverse.js';
 
 const list = [
   fractions, pythagoras, volumes, polyhedra, cross, unitcircle, quadratic,
   surface, derivative, integral, matrix, normal, montecarlo, ulam, complex,
+  trigGraphs, trigIdentities, inverse,
 ];
 
 export const LESSONS = Object.fromEntries(list.map((l) => [l.id, l]));

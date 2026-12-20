@@ -15,6 +15,7 @@ function decimals(step) {
 // def: { type: 'slider'|'select'|'toggle', key, label, min, max, step, value, options }
 export function makeControl(def, value, onChange) {
   const wrap = el('div', 'ctl');
+  wrap.dataset.key = def.key;
   if (def.type === 'slider') {
     const dec = decimals(def.step);
     const head = el('div', 'ctl-head');
@@ -31,6 +32,7 @@ export function makeControl(def, value, onChange) {
       out.textContent = fmt(v, dec);
       onChange(v);
     });
+    wrap.setValue = (v) => { input.value = v; out.textContent = fmt(v, dec); };
     wrap.append(head, input);
   } else if (def.type === 'select') {
     const sel = el('select');
@@ -41,6 +43,7 @@ export function makeControl(def, value, onChange) {
       sel.append(opt);
     }
     sel.addEventListener('change', () => onChange(sel.value));
+    wrap.setValue = (v) => { sel.value = v; };
     wrap.append(el('label', '', def.label), sel);
   } else if (def.type === 'toggle') {
     const lab = el('label', 'toggle');
@@ -48,6 +51,7 @@ export function makeControl(def, value, onChange) {
     cb.type = 'checkbox';
     cb.checked = !!value;
     cb.addEventListener('change', () => onChange(cb.checked));
+    wrap.setValue = (v) => { cb.checked = !!v; };
     lab.append(cb, document.createTextNode(' ' + def.label));
     wrap.append(lab);
   }

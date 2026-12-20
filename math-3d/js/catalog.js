@@ -41,9 +41,9 @@ export const SECTIONS = [
     id: 'trig', title: 'Тригонометрия',
     subs: [
       { title: 'Единичная окружность, sin и cos', lesson: 'unitcircle' },
-      { title: 'Графики тригонометрических функций', lesson: 'unitcircle' },
-      { title: 'Тригонометрические тождества', lesson: null },
-      { title: 'Обратные тригонометрические функции', lesson: null },
+      { title: 'Графики тригонометрических функций', lesson: 'trigGraphs' },
+      { title: 'Тригонометрические тождества', lesson: 'trigIdentities' },
+      { title: 'Обратные тригонометрические функции', lesson: 'inverse' },
     ],
   },
   {
