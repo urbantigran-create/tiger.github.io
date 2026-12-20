@@ -6,6 +6,7 @@ import { GRADES, SECTIONS, TOPICS, TOPIC_BY_ID, topicsForGrade } from './curricu
 import { LESSONS } from './lessons/index.js';
 import { makeControl, el } from './ui.js';
 import { clear } from './helpers.js';
+import { progressBox, readinessRow, renderPractice } from './practice/practiceUi.js';
 
 const $ = (sel) => document.querySelector(sel);
 const VIEWS = { home: $('#view-home'), grade: $('#view-grade'), topic: $('#view-topic') };
@@ -207,6 +208,7 @@ function renderHome() {
     card.append(el('div', 'num', String(g.n)), el('div', 'gname', g.name), el('div', 'gmeta', `${topics.length} тем · ${topics.filter((t) => t.lesson).length} с 3D`));
     grid.append(card);
   }
+  progressBox($('#progressBox'));
   const d3 = TOPICS.filter((t) => t.lesson).length;
   $('#homeNote').textContent = `Всего тем: ${TOPICS.length}. Из них с интерактивной 3D-моделью: ${d3}. У остальных — понятное объяснение и проверенные внешние материалы.`;
 }
@@ -284,6 +286,18 @@ function renderTopic(id) {
   $('#backLink').href = '#/grade/' + t.grades[0];
   $('#section-name').textContent = sec ? sec.title : '';
   $('#intro').textContent = '';
+  $('#readiness').innerHTML = '';
+  $('#readiness').append(readinessRow(t));
+  renderPractice($('#practiceSec'), t, t.grades[0], (id) => { location.hash = '#/topic/' + id; });
+  const videos = $('#videos');
+  videos.innerHTML = '';
+  const q = encodeURIComponent(`${t.title} математика ${t.grades[0]} класс`);
+  const v = el('a', 'link');
+  v.href = `https://www.youtube.com/results?search_query=${q}`;
+  v.target = '_blank';
+  v.rel = 'noopener noreferrer';
+  v.append(el('div', 'host', 'youtube.com · поиск'), el('div', 'lt', `Поиск видео: «${t.title}»`), el('div', 'go', 'Открыть результаты поиска ↗'));
+  videos.append(v);
   const has3d = mountLesson(t.lesson);
   if (!has3d) {
     $('#section-name').textContent = '';

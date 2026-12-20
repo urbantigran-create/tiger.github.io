@@ -242,3 +242,49 @@ main { flex: 1; width: 100%; max-width: 1280px; margin: 0 auto; padding: 22px 18
   .kid-card p { font-size: 18px; }
   .grade-card .num { font-size: 38px; }
 }
+
+/* ——— Прогресс и готовность ——— */
+.pbox { margin-top: 28px; }
+.pbox h2 { font-size: 20px; margin: 0 0 10px; }
+.pstats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+.pstat { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px; }
+.pstat .pv { font-size: 28px; font-weight: 800; color: var(--accent); font-variant-numeric: tabular-nums; }
+.pstat .pl { color: var(--muted); font-size: 14px; }
+.achs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.ach { font-size: 14px; padding: 6px 12px; border-radius: 999px; border: 1px dashed var(--line); color: var(--muted); }
+.ach.got { border: 1px solid var(--accent); color: var(--text); background: rgba(255, 183, 3, .1); }
+.pnote { color: var(--muted); font-size: 13px; margin: 10px 2px 0; }
+.ready { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 0; }
+.rl { font-size: 13px; padding: 4px 10px; border-radius: 10px; border: 1px solid var(--line); }
+.rl.yes { border-color: rgba(63, 185, 80, .6); color: #d3f8e0; }
+.rl.no { color: var(--muted); border-style: dashed; }
+
+/* ——— Практика ——— */
+.practice-sec { margin-top: 26px; }
+.practice-sec h2 { font-size: 22px; margin: 0 0 12px; }
+.practice-box {
+  background: var(--panel); border: 1px solid var(--line); border-radius: 22px; padding: 20px 22px; box-shadow: var(--shadow);
+}
+.pcount { color: var(--muted); font-size: 14px; }
+.pq { font-size: 22px; margin: 6px 0 14px; line-height: 1.4; }
+.pform { display: flex; gap: 10px; flex-wrap: wrap; }
+.pin {
+  flex: 1 1 200px; min-height: 52px; padding: 10px 14px; font: inherit; font-size: 20px;
+  border-radius: 14px; border: 2px solid var(--line); background: var(--bg); color: var(--text);
+}
+.pin:focus { outline: 3px solid var(--accent2); outline-offset: 2px; }
+.btn {
+  min-height: 52px; padding: 10px 18px; border-radius: 14px; border: 1px solid var(--line);
+  background: var(--panel2); color: var(--text); font: inherit; font-size: 16px; font-weight: 600; cursor: pointer;
+}
+.btn:hover { border-color: var(--accent2); }
+.btn:focus-visible { outline: 3px solid var(--accent2); outline-offset: 2px; }
+.btn:disabled { opacity: .5; cursor: default; }
+.btn.primary { background: var(--accent); color: #111; border-color: transparent; }
+.practice-box .btn { margin: 10px 8px 0 0; }
+.phint { color: #ffe9a8; margin: 10px 0 0; font-size: 16px; min-height: 0; }
+.practice-box .feedback { font-size: 18px; margin-top: 12px; }
+.pafter { margin-top: 6px; }
+.steps { font-weight: 700; margin-top: 12px; color: var(--muted); }
+.step { margin: 4px 0; font-size: 16px; }
+.result { font-size: 26px; font-weight: 800; color: var(--accent); }
